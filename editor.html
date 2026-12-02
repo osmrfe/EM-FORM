@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EMIKA – Vizuális folyamatépítő</title>
+  <link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/editor.css">
+</head>
+<body class="editor-body">
+<header class="topbar">
+  <a class="brand" href="index.html"><div class="brand-mark">E</div><div><div class="brand-name">EMIKA</div><div class="brand-sub">Vizuális folyamatépítő</div></div></a>
+  <div class="top-actions"><span class="admin-pill">ADMIN MÓD</span><button class="btn ghost hide-mobile" id="draftSaveBtn">Piszkozat mentése</button><button class="btn ghost hide-mobile" id="publishBtn">Közzététel</button><button class="btn primary" id="previewBtn">▷ Vevői előnézet</button><a class="btn ghost" href="index.html">Főmenü</a></div>
+</header>
+<div class="editor-titlebar">
+  <div><div class="eyebrow">Vizuális szerkesztő</div><input id="flowName" value="Porfestési igényfelmérés" aria-label="Folyamat neve"></div>
+  <div class="titlebar-right"><span class="draft-indicator" id="saveIndicator">Piszkozat</span><button class="btn small" id="undoBtn" title="Visszavonás (Ctrl+Z)">↶</button><button class="btn small" id="redoBtn" title="Újra (Ctrl+Y)">↷</button><button class="btn small" id="exportBtn">JSON export</button><button class="btn small" id="importBtn">Importálás</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+</div>
+<main class="builder-layout" id="builderLayout">
+  <aside class="palette panel-side">
+    <div class="side-heading">Blokkok</div><p class="side-help">Válassz elemet a vászonhoz. A kiválasztott Oldal blokkhoz adott Kérdés blokk automatikusan ugyanarra az oldalra kerül.</p>
+    <div class="palette-group-label">Űrlap és oldalak</div>
+    <button class="palette-item" data-add="start"><span class="palette-ico start-ico">▶</span><span><b>Kezdés</b><small>Folyamat indítása</small></span></button>
+    <button class="palette-item" data-add="customer"><span class="palette-ico customer-ico">♙</span><span><b>Ügyféladatok</b><small>Szerkeszthető adatlap</small></span></button>
+    <button class="palette-item" data-add="page"><span class="palette-ico page-ico">▤</span><span><b>Oldal / kérdéscsoport</b><small>Több kérdés egy oldalon</small></span></button>
+    <button class="palette-item" data-add="question"><span class="palette-ico question-ico">?</span><span><b>Kérdésblokk</b><small>Egy önálló kérdés</small></span></button>
+    <button class="palette-item" data-add="answer"><span class="palette-ico answer-ico">✓</span><span><b>Válaszblokk</b><small>Igen / Nem / Egyéb…</small></span></button>
+    <div class="palette-group-label">Logikai elemek</div>
+    <button class="palette-item" data-add="condition"><span class="palette-ico condition-ico">◇</span><span><b>Feltétel</b><small>ÉS / VAGY elágazás</small></span></button>
+    <button class="palette-item" data-add="action"><span class="palette-ico action-ico">⚙</span><span><b>Művelet</b><small>Kategória / címke / jelzés</small></span></button>
+    <button class="palette-item" data-add="review"><span class="palette-ico review-ico">!</span><span><b>Felülvizsgálat</b><small>Emberi ellenőrzés</small></span></button>
+    <button class="palette-item" data-add="end"><span class="palette-ico end-ico">■</span><span><b>Befejezés</b><small>Folyamat lezárása</small></span></button>
+    <div class="palette-note"><b>Oldalak és kérdések</b><br>Az Oldal blokk „Kérdések” kimenetére több kérdést is köthetsz. Mindegyik ugyanazon a vevői oldalon jelenik meg. Az oldal „Tovább” kimenete indítja a következő oldalt.</div>
+    <div class="palette-tools"><button class="btn" id="validateBtn">✓ Folyamat ellenőrzése</button><button class="btn" id="fitBtn">⌗ Teljes folyamat középre</button></div>
+  </aside>
+  <section class="canvas-area">
+    <div class="canvas-toolbar"><div class="canvas-caption"><b>Munkaterület</b><span>Háttér húzása: pásztázás · Görgő: nagyítás / kicsinyítés · Kattintás: kijelölés</span></div><div class="zoom-controls"><button class="btn small" id="zoomOut">−</button><span id="zoomLabel">100%</span><button class="btn small" id="zoomIn">+</button><button class="btn small" id="inspectorToggle" title="Tulajdonságpanel elrejtése / előhívása">›</button></div></div>
+    <div class="canvas-viewport" id="viewport" tabindex="0"><div class="canvas-world" id="world"><svg id="edgesSvg" viewBox="0 0 6000 4500" aria-hidden="true"></svg><div id="nodesLayer"></div></div><div class="canvas-hint">Jobb klikk: menü · Dupla klikk: adatlap · Ctrl+kattintás: több kijelölés · Háttér húzása: mozgatás</div><div class="connect-toast" id="connectToast">Válaszd ki a célblokk bemeneti pontját.</div></div>
+    <div class="canvas-status"><span id="nodeCount">0 blokk</span><span id="edgeCount">0 kapcsolat</span><span id="pageQuestionCount">0 kérdés / oldal</span><span id="statusText">Helyi piszkozat</span></div>
+  </section>
+  <aside class="inspector panel-side" id="inspector"><div class="inspector-header"><div class="side-heading">Tulajdonságok</div><button class="inspector-collapse" id="inspectorCollapse" title="Összecsukás">›</button></div><div id="inspectorContent"></div></aside>
+</main>
+<div class="context-menu" id="contextMenu"><div class="context-title">Blokk műveletek</div><button class="context-action" id="contextOpen">↗ Megnyitás / adatlap</button><div class="context-separator"></div><label class="label" for="contextType">Blokk szerepének módosítása</label><select class="select" id="contextType"><option value="start">Kezdés</option><option value="customer">Ügyféladatok</option><option value="page">Oldal / kérdéscsoport</option><option value="question">Kérdésblokk</option><option value="answer">Válaszblokk</option><option value="condition">Feltétel</option><option value="action">Művelet</option><option value="review">Felülvizsgálat</option><option value="end">Befejezés</option></select><button class="btn danger" id="contextDelete">Blokk törlése</button></div>
+<div class="modal-backdrop" id="nodeModal"><div class="modal node-modal"><div class="modal-head"><div><div class="eyebrow">Blokk adatlapja</div><h2 id="nodeModalTitle">Blokk beállításai</h2></div><button class="btn small" id="nodeModalClose">✕</button></div><div class="modal-body" id="nodeModalBody"></div><div class="modal-foot"><button class="btn danger" id="nodeModalDelete">Törlés</button><div class="modal-foot-right"><button class="btn" id="nodeModalCancel">Mégse</button><button class="btn primary" id="nodeModalSave">Mentés</button></div></div></div></div>
+<div class="modal-backdrop" id="infoModal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Folyamat ellenőrzése</h2><button class="btn small" id="modalClose">✕</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot"><button class="btn primary" id="modalOk">Rendben</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="js/store.js"></script><script src="js/editor.js"></script>
+</body></html>

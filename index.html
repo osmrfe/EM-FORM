@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMIKA – Vezérlőpult</title><link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><div class="brand-mark">E</div><div><div class="brand-name">EMIKA</div><div class="brand-sub">Porfestési információs rendszer</div></div></a>
+    <div class="top-actions"><span class="admin-pill">ADMIN MUNKATERÜLET</span><a class="btn ghost" href="settings.html">⚙ Beállítások</a></div>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <div><div class="eyebrow">Belső rendszer</div><h1 class="page-title">Vezérlőpult</h1><p class="page-subtitle">Válaszd ki, melyik területen szeretnél dolgozni.</p></div>
+      <div class="badge warning">Prototípus · v0.02</div>
+    </div>
+    <section class="cards">
+      <a class="dashboard-card" href="submissions.html">
+        <div><div class="card-top"><div class="card-icon">✉</div><span class="badge info" id="newCount">– új</span></div><div class="card-title">Beérkezett ajánlatkérések</div><div class="card-description">A vevőktől visszaérkezett űrlapok listája, hasonlóan egy e-mail postafiókhoz. Nyisd meg az ügyeket, olvasd el a válaszokat és kezeld a státuszukat.</div></div>
+        <div class="card-foot"><span>Ajánlatkérési postafiók</span><span class="card-arrow">→</span></div>
+      </a>
+      <a class="dashboard-card" href="editor.html">
+        <div><div class="card-top"><div class="card-icon gold">⌘</div><span class="badge warning">Szerkesztő</span></div><div class="card-title">Vizuális űrlapépítő</div><div class="card-description">Építsd fel a vevői kérdőívet vizuálisan. Kapcsolj több kérdést egy oldalhoz, szerkeszd a válaszblokkokat és a feltételes útvonalakat.</div></div>
+        <div class="card-foot"><span>Folyamatábra-alapú szerkesztés</span><span class="card-arrow">→</span></div>
+      </a>
+      <a class="dashboard-card" href="customer-form.html">
+        <div><div class="card-top"><div class="card-icon green">↗</div><span class="badge success">Vevői felület</span></div><div class="card-title">Vevői űrlap előnézete</div><div class="card-description">Próbáld ki az aktuálisan közzétett kérdőívet úgy, ahogyan azt a vevő látja. A tesztbeküldések megjelennek a beérkezett ajánlatkérések között.</div></div>
+        <div class="card-foot"><span>Kitöltés és tesztbeküldés</span><span class="card-arrow">→</span></div>
+      </a>
+      <a class="dashboard-card" href="settings.html">
+        <div><div class="card-top"><div class="card-icon purple">⚙</div><span class="badge">Adminisztráció</span></div><div class="card-title">Beállítások és adminok</div><div class="card-description">Admin profilok és általános beállítások kezelése. A jelenlegi prototípusban ezek helyi demóadatok, valódi beléptetés még nincs mögöttük.</div></div>
+        <div class="card-foot"><span>Rendszerbeállítások</span><span class="card-arrow">→</span></div>
+      </a>
+    </section>
+    <div class="notice" style="margin-top:20px"><strong>Fontos:</strong> ez a verzió helyi prototípus. Az adatok a böngészőben tárolódnak, így jelenleg csak azon a számítógépen és böngészőben láthatók. Központi, többfelhasználós használathoz később szerver és adatbázis szükséges.</div>
+  </main>
+  <div class="footer">EMIKA · Porfestési információs rendszer · V0.02</div>
+  <script src="js/store.js"></script><script>
+    const items = EmikaStore.getSubmissions();
+    const count = items.filter(x => x.status === 'Új' && x.unread).length;
+    document.getElementById('newCount').textContent = `${count} új`;
+  </script>
+</body></html>
