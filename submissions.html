@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMIKA – Beérkezett ajánlatkérések</title><link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/submissions.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><div class="brand-mark">E</div><div><div class="brand-name">EMIKA</div><div class="brand-sub">Porfestési információs rendszer</div></div></a><div class="top-actions"><span class="admin-pill">AJÁNLATKÉRÉSI POSTAFIÓK</span><a class="btn ghost" href="index.html">← Főmenü</a></div></header>
+<main class="page">
+  <div class="page-head"><div><div class="eyebrow">Ügyfélkapcsolat</div><h1 class="page-title">Beérkezett ajánlatkérések</h1><p class="page-subtitle">A vevői beküldések egy helyen, e-mail postafiókhoz hasonló nézetben.</p></div><div class="badge info" id="totalBadge">0 ajánlatkérés</div></div>
+  <div class="inbox-layout">
+    <section class="panel inbox-list-panel">
+      <div class="inbox-toolbar"><input id="searchInput" class="input" placeholder="Keresés név, cég vagy tárgy alapján…"><select id="statusFilter" class="select"><option value="all">Minden státusz</option><option>Új</option><option>Feldolgozás alatt</option><option>Műszaki ellenőrzés</option><option>Ajánlat elküldve</option><option>Lezárva</option></select></div>
+      <div id="submissionList" class="submission-list"></div>
+    </section>
+    <section class="panel detail-panel" id="detailPanel"><div class="empty-state"><div class="symbol">✉</div><strong>Válassz ki egy ajánlatkérést</strong><p>A részletes vevői adatok és a kitöltött kérdések itt jelennek meg.</p></div></section>
+  </div>
+</main><script src="js/store.js"></script><script src="js/submissions.js"></script></body></html>
